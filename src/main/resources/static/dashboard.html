@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel de Apuração - AO VIVO</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        header {
+            width: 100%;
+            background: linear-gradient(90deg, #004e92, #000428);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+        h1 { margin: 0; font-size: 2.5rem; text-transform: uppercase; letter-spacing: 2px; }
+        .subtitulo { font-size: 1.2rem; color: #ccc; margin-top: 5px; }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card-total {
+            background: #333;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: 2px solid #555;
+        }
+        .numero-gigante { font-size: 3rem; color: #f1c40f; display: block; margin-top: 10px;}
+
+        .grafico-container {
+            background: #2c3e50;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .barra-item { margin-bottom: 25px; }
+        .barra-label {
+            display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 1.2rem; font-weight: bold;
+        }
+        .barra-fundo {
+            background: #444;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        .barra-progresso {
+            height: 100%;
+            background: linear-gradient(90deg, #e67e22, #f39c12);
+            width: 0%;
+            transition: width 1.5s ease-in-out;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Cores diferentes para status */
+        .tipo-nulo .barra-progresso { background: #7f8c8d; }
+        .tipo-branco .barra-progresso { background: #ecf0f1; }
+
+        .rodape-atualizacao {
+            margin-top: auto;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #777;
+            text-align: center;
+        }
+        .badge-live {
+            background: red; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; vertical-align: middle;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% {opacity: 1;} 50% {opacity: 0.5;} 100% {opacity: 1;} }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>FPB Eleições <span class="badge-live">AO VIVO</span></h1>
+    <div class="subtitulo">Acompanhamento Parcial da Apuração</div>
+</header>
+
+<div class="container">
+
+    <div class="card-total">
+        TOTAL DE VOTOS COMPUTADOS
+        <span class="numero-gigante" id="total-geral">0</span>
+    </div>
+
+    <div class="grafico-container" id="lista-barras">
+        <div style="text-align:center; color:#aaa;">Carregando dados...</div>
+    </div>
+
+</div>
+
+<div class="rodape-atualizacao">
+    Última atualização parcial: <span id="hora-atualizacao">--:--:--</span><br>
+    * A atualização ocorre automaticamente a cada 1 minuto para garantir a integridade do processo.
+</div>
+
+<script>
+    // Função que busca os dados
+    async function atualizarDashboard() {
+        try {
+            // Chama o endpoint PÚBLICO (com delay)
+            const response = await fetch('/api/publico');
+            if (!response.ok) return;
+
+            const dados = await response.json();
+            renderizarGrafico(dados);
+
+        } catch (e) {
+            console.error("Erro ao atualizar dashboard", e);
+        }
+    }
+
+    function renderizarGrafico(dados) {
+        const container = document.getElementById("lista-barras");
+        const elTotal = document.getElementById("total-geral");
+        const elHora = document.getElementById("hora-atualizacao");
+
+        // Atualiza cabeçalhos
+        elTotal.textContent = dados.totalGeral;
+        elHora.textContent = dados.ultimaAtualizacao;
+
+        container.innerHTML = ""; // Limpa anterior
+
+        const votosMap = dados.votos;
+        const total = dados.totalGeral > 0 ? dados.totalGeral : 1; // Evita divisão por zero
+
+        // Ordena: Quem tem mais votos aparece primeiro
+        const ordenado = Object.entries(votosMap).sort((a, b) => b[1] - a[1]);
+
+        ordenado.forEach(([nome, qtd]) => {
+            const porcentagem = ((qtd / total) * 100).toFixed(1);
+
+            // Define classe de cor baseada no nome (Nulo/Branco vs Candidato)
+            let classeExtra = "";
+            if (nome.includes("NULOS")) classeExtra = "tipo-nulo";
+            if (nome.includes("BRANCOS")) classeExtra = "tipo-branco";
+
+            const html = `
+                <div class="barra-item ${classeExtra}">
+                    <div class="barra-label">
+                        <span>${nome}</span>
+                        <span>${qtd} votos</span>
+                    </div>
+                    <div class="barra-fundo">
+                        <div class="barra-progresso" style="width: ${porcentagem}%">
+                            ${porcentagem}%
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += html;
+        });
+    }
+
+    // Inicia a atualização
+    atualizarDashboard(); // Primeira vez imediata
+
+    // Configura para rodar a cada 10 segundos
+    // (Nota: O backend só muda os dados a cada 1 minuto, mas o front pergunta a cada 10s para pegar assim que virar)
+    setInterval(atualizarDashboard, 10000);
+
+</script>
+</body>
+</html>
