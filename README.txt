@@ -56,69 +56,6 @@ Acesse seu MySQL (via Workbench ou Terminal) e execute apenas o comando de cria�
 
 ```sql
 CREATE DATABASE urna_eletronica;
-
-Com certeza! Aqui está o conteúdo completo do README.md formatado em Markdown, pronto para copiar e colar no seu arquivo:
-
-Markdown
-
-# 🗳️ Sistema de Urna Eletrônica Acadêmica
-
-> **Status do Projeto:** ✅ Concluído (Versão Gold Master)
-
-Este projeto é uma simulação Full-Stack de uma Urna Eletrônica, desenvolvida para eleições acadêmicas. O sistema replica a experiência da votação brasileira (feedback visual e sonoro), garantindo segurança, sigilo do voto e integridade do processo eleitoral através de travas lógicas e persistência de dados.
-
----
-
-## 📸 Visão Geral das Funcionalidades
-
-### 1. Para o Eleitor (Frontend)
-- **Interface Fiel:** Layout inspirado na urna real, com teclado numérico e tela de confirmação.
-- **Feedback Sonoro:** O famoso "Pirililili" é executado após a confirmação do voto com sucesso.
-- **Trava de Segurança:** O teclado permanece bloqueado até que uma matrícula válida seja inserida e verificada no servidor.
-- **Prevenção de Voto Duplo:** O sistema valida em tempo real se a matrícula já registrou um voto.
-- **Voto Secreto:** A tabela de votos não possui vínculo com a tabela de eleitores.
-
-### 2. Para o Fiscal (Administrativo)
-- **Apuração em Tempo Real:** Painel protegido por senha (`admin123`) que exibe a contagem exata no momento.
-- **Logs de Auditoria:** O banco registra quem votou (sem dizer em quem) e o voto (sem dizer de quem).
-
-### 3. Para o Público (Dashboard Anti-Viés)
-- **Painel de Telão:** Uma página visual (`/dashboard.html`) para exibição em projetores/cantina.
-- **Sistema de Delay:** Para evitar o "efeito manada" (alunos votarem em quem está ganhando), o painel público possui um **atraso programado de 1 minuto** na atualização dos dados. O aluno vê o gráfico, mas não vê o voto do colega anterior ser computado instantaneamente.
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-| Camada | Tecnologia |
-| :--- | :--- |
-| **Backend** | Java 17, Spring Boot 3, Spring Data JPA |
-| **Frontend** | HTML5, CSS3, JavaScript (Vanilla - Sem frameworks) |
-| **Banco de Dados** | MySQL 8 |
-| **Build Tool** | Maven |
-
----
-
-## 💾 Estrutura do Banco de Dados
-
-O sistema utiliza o Hibernate (`ddl-auto=update`) para gerenciar automaticamente o esquema do banco.
-- **Tabela `candidatos`**: Armazena número, nome do professor, nome do vice e referência da foto.
-- **Tabela `eleitores`**: Armazena as matrículas que já votaram (para bloqueio).
-- **Tabela `votos`**: Armazena o número votado e o timestamp. **Não contém a matrícula.**
-
----
-
-## 🚀 COMO EXECUTAR (Guia Passo a Passo)
-
-### Pré-requisitos
-1. **Java JDK 17** ou superior instalado.
-2. **MySQL** instalado e rodando na porta `3306`.
-
-### Passo 1: Preparar o Banco de Dados
-Acesse seu MySQL (via Workbench ou Terminal) e execute apenas o comando de criação do banco. Não é necessário criar tabelas.
-
-```sql
-CREATE DATABASE urna_eletronica;
 Passo 2: Executar a Aplicação (.JAR)
 Este é o método recomendado para apresentação, pois não requer IDE instalada.
 
