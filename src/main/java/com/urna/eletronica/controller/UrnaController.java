@@ -26,7 +26,7 @@ public class UrnaController {
     // --- VARIÁVEIS PARA O DELAY PÚBLICO ---
     private Map<String, Object> cachePublico = new LinkedHashMap<>();
     private LocalDateTime ultimaAtualizacaoPublica = LocalDateTime.now().minusMinutes(10); // Começa "velho" para forçar update
-    private final int MINUTOS_DELAY = 1; // DEFINA AQUI O TEMPO DO DELAY (ex: 1 ou 2 minutos)
+    private final int MINUTOS_DELAY = 3; // DEFINA AQUI O TEMPO DO DELAY (ex: 1 ou 2 minutos)
 
     // --- ENDPOINTS EXISTENTES (Candidatos, Votar, Verificar) ---
     @GetMapping("/candidatos")
@@ -44,7 +44,17 @@ public class UrnaController {
 
     @GetMapping("/verificar/{matricula}")
     public ResponseEntity<String> verificar(@PathVariable String matricula) {
-        if(eleitorRepository.existsById(matricula)) return ResponseEntity.status(409).body("Já votou");
+        // 1. Validação de formato (Apenas números e mínimo 10 dígitos)
+        // O regex "\\d+" significa "apenas dígitos"
+        if (matricula == null || !matricula.matches("\\d+") || matricula.length() < 10) {
+            return ResponseEntity.badRequest().body("Matrícula inválida! Digite no mínimo 10 números.");
+        }
+
+        // 2. Verifica se já votou
+        if(eleitorRepository.existsById(matricula)) {
+            return ResponseEntity.status(409).body("Este eleitor já votou!");
+        }
+
         return ResponseEntity.ok("Liberado");
     }
 

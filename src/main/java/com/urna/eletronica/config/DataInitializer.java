@@ -20,15 +20,15 @@ public class DataInitializer implements CommandLineRunner {
 
             Candidato c1 = new Candidato();
             c1.setNumero(10);
-            c1.setNomeProfessor("CANDIDATO 01");
-            c1.setNomeVice("VICE 01");
-            c1.setFotoUrl("foto1.jpg");
+            c1.setNomeProfessor("Camila Pires");
+            c1.setNomeVice("Bruna Pires");
+            c1.setFotoUrl("candidato-1.jpg");
 
             Candidato c2 = new Candidato();
             c2.setNumero(20);
-            c2.setNomeProfessor("CANDIDATO 02");
-            c2.setNomeVice("VICE 02");
-            c2.setFotoUrl("foto2.jpg");
+            c2.setNomeProfessor("Patrícia Otavia");
+            c2.setNomeVice("Roberto Sérgio");
+            c2.setFotoUrl("candidato-2.jpg");
 
             candidatoRepository.saveAll(Arrays.asList(c1, c2));
             System.out.println("--- BANCO ATUALIZADO: CANDIDATOS SEM PARTIDO ---");

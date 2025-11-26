@@ -1,259 +1,138 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <title>Urna Eletrônica - FPB</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    /* --- ESTILOS ORIGINAIS (MANTIDOS) --- */
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #0b1726;
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .urna {
-      display: flex;
-      flex-direction: row;
-      background: #d9d9d9;
-      border-radius: 8px;
-      box-shadow: 0 0 20px rgba(0,0,0,0.5);
-      width: 100%;
-      max-width: 950px;
-      min-width: 320px;
-      min-height: 360px;
-      margin: 0 auto;
-      transition: all 0.2s;
-    }
-    @media (max-width: 700px) {
-      .urna { flex-direction: column; height: auto; max-width: 98vw;}
-      .teclado { border-radius: 0 0 8px 8px; }
-      .tela { border-radius: 8px 8px 0 0;}
-    }
-    .tela {
-      flex: 3;
-      background: #fdf5e6;
-      border-radius: 8px 0 0 8px;
-      padding: 20px 10px 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border-right: 4px solid #999;
-      min-width: 280px;
-    }
-    .tela-topo {
-      display: flex;
-      justify-content: space-between;
-      font-size: 14px;
-      flex-wrap: wrap;
-    }
-    .tela-topo .titulo { font-weight: bold; }
-    .cargo { font-size: 20px; font-weight: bold; margin: 10px 0;}
-    .numeros { display: flex; gap: 6px; margin: 10px 0;}
-    .numero {
-      width: 38px; height: 46px; border: 2px solid #000;
-      font-size: 22px; text-align: center; line-height: 46px;
-      background: #fff; border-radius: 5px;
-      color: #000; /* Garante que o texto seja preto */
-    }
-    .dados-candidato {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 10px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .dados-texto { font-size: 14px; min-width:120px;}
-    .foto-candidato {
-      width: 130px; min-width:95px; height: 150px;
-      border: 2px solid #000;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 12px; text-transform: uppercase; background: #eee;
-      border-radius: 8px;
-    }
-    .rodape-mensagens { font-size: 12px; border-top: 2px solid #000; padding-top: 8px; margin-top: 10px;}
-    .teclado {
-      flex: 2; background: #222; border-radius: 0 8px 8px 0; padding: 20px;
-      color: #fff; display: flex; flex-direction: column; justify-content: space-between;
-      min-width: 210px;
-    }
-    .teclado-titulo { text-align: center; font-size: 18px; margin-bottom: 10px;}
-    .teclado-numerico {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px;
-    }
-    .btn {
-      background: #000; border-radius: 4px; border: none;
-      height: 48px; color: #fff; font-size: 20px; cursor: pointer; box-shadow: 0 3px 0 #555;
-      transition: 0.15s;
-    }
-    .btn:hover { filter: brightness(1.2);}
-    .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #333;}
-    .zero { grid-column: 2 / 3;}
-    .acoes { display: flex; justify-content: space-between; margin-top: 8px;}
-    .branco { background: #fff; color: #000; font-size: 16px; width: 90px;}
-    .corrige { background: #f39c12; width: 110px;}
-    .confirma { background: #27ae60; width: 140px; height: 60px;}
-    .status-voto { font-size: 26px; text-align: center; margin-top: 10px; font-weight: bold; color: #000;}
-    .pisca { animation: pisca 1s steps(1) infinite;}
-    @keyframes pisca { 50% { opacity: 0; } }
+    <meta charset="UTF-8" />
+    <title>URNA - FPB</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* --- ESTILOS (Mantidos) --- */
+        body { font-family: Arial, Helvetica, sans-serif; background: #0b1726; margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .urna { display: flex; flex-direction: row; background: #d9d9d9; border-radius: 8px; box-shadow: 0 0 20px rgba(0,0,0,0.5); width: 100%; max-width: 950px; min-width: 320px; min-height: 360px; margin: 0 auto; transition: all 0.2s; }
+        @media (max-width: 700px) { .urna { flex-direction: column; height: auto; max-width: 98vw;} .teclado { border-radius: 0 0 8px 8px; } .tela { border-radius: 8px 8px 0 0;} }
+        .tela { flex: 3; background: #fdf5e6; border-radius: 8px 0 0 8px; padding: 20px 10px 18px 20px; display: flex; flex-direction: column; justify-content: space-between; border-right: 4px solid #999; min-width: 280px; }
+        .tela-topo { display: flex; justify-content: space-between; font-size: 14px; flex-wrap: wrap; }
+        .tela-topo .titulo { font-weight: bold; }
+        .cargo { font-size: 20px; font-weight: bold; margin: 10px 0;}
+        .numeros { display: flex; gap: 6px; margin: 10px 0;}
+        .numero { width: 38px; height: 46px; border: 2px solid #000; font-size: 22px; text-align: center; line-height: 46px; background: #fff; border-radius: 5px; color: #000; }
+        .dados-candidato { display: flex; justify-content: space-between; margin-top: 10px; flex-wrap: wrap; gap: 10px; }
+        .dados-texto { font-size: 14px; min-width:120px;}
+        .foto-candidato { width: 130px; min-width:95px; height: 150px; border: 2px solid #000; display: flex; align-items: center; justify-content: center; font-size: 12px; text-transform: uppercase; background: #eee; border-radius: 8px; overflow: hidden; }
+        .foto-candidato img { width: 100%; height: 100%; object-fit: cover; }
+        .rodape-mensagens { font-size: 12px; border-top: 2px solid #000; padding-top: 8px; margin-top: 10px;}
+        .teclado { flex: 2; background: #222; border-radius: 0 8px 8px 0; padding: 20px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; min-width: 210px; }
+        .teclado-titulo { text-align: center; font-size: 18px; margin-bottom: 10px;}
+        .teclado-numerico { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+        .btn { background: #000; border-radius: 4px; border: none; height: 48px; color: #fff; font-size: 20px; cursor: pointer; box-shadow: 0 3px 0 #555; transition: 0.15s; }
+        .btn:hover { filter: brightness(1.2);}
+        .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #333;}
+        .zero { grid-column: 2 / 3;}
+        .acoes { display: flex; justify-content: space-between; margin-top: 8px;}
+        .branco { background: #fff; color: #000; font-size: 16px; width: 90px;}
+        .corrige { background: #f39c12; width: 110px;}
+        .confirma { background: #27ae60; width: 140px; height: 60px;}
+        .status-voto { font-size: 26px; text-align: center; margin-top: 10px; font-weight: bold; color: #000;}
+        .pisca { animation: pisca 1s steps(1) infinite;}
+        @keyframes pisca { 50% { opacity: 0; } }
 
-    /* Botão Apuração */
-    .apurar-btn {
-      margin: 22px 0 0 0; font-size: 18px; background: #336633; color: #fff;
-      padding: 13px 32px; border: 0; border-radius: 6px; cursor: pointer;
-    }
-    .apurar-btn:hover { filter: brightness(1.1);}
-
-    /* Modal Login */
-    #login-apuracao {
-      display:none; background:#222; color:#fff; padding:20px; border-radius:8px;
-      position:fixed; top:40%; left:50%; transform:translate(-50%, -50%); z-index:9999;
-      box-shadow:0 0 30px rgba(0,0,0,0.8);
-      min-width: 260px; border: 1px solid #555;
-    }
-  </style>
+        .apurar-btn { margin: 22px 0 0 0; font-size: 18px; background: #336633; color: #fff; padding: 13px 32px; border: 0; border-radius: 6px; cursor: pointer; }
+        #login-apuracao { display:none; background:#222; color:#fff; padding:20px; border-radius:8px; position:fixed; top:40%; left:50%; transform:translate(-50%, -50%); z-index:9999; box-shadow:0 0 30px rgba(0,0,0,0.8); min-width: 260px; border: 1px solid #555; }
+    </style>
 </head>
 <body>
 
 <div style="background-color: #2c3e50; padding: 15px; text-align: center; color: white; margin-bottom: 20px; width: 100%; box-sizing: border-box;">
-  <div style="max-width: 950px; margin: 0 auto; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
-    <label for="input-matricula" style="font-size: 1.2rem;">🎓 Matrícula:</label>
-    <input type="text" id="input-matricula" placeholder="Digite para liberar..."
-           style="padding: 10px; font-size: 1.1rem; border-radius: 4px; border: none; width: 200px; text-align: center;">
-    <button onclick="liberarUrna()" id="btn-liberar"
-            style="padding: 10px 20px; font-size: 1rem; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
-      LIBERAR URNA
-    </button>
-  </div>
+    <div style="max-width: 950px; margin: 0 auto; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <label for="input-matricula" style="font-size: 1.2rem;">🎓 Matrícula:</label>
+        <input type="text" id="input-matricula" placeholder="Mínimo 10 números"
+               style="padding: 10px; font-size: 1.1rem; border-radius: 4px; border: none; width: 200px; text-align: center;">
+        <button onclick="liberarUrna()" id="btn-liberar"
+                style="padding: 10px 20px; font-size: 1rem; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">
+            LIBERAR URNA
+        </button>
+    </div>
 </div>
 
 <audio id="som-confirm" src="confirm.mp3" preload="auto"></audio>
 
 <div class="urna">
-  <div class="tela">
-    <div class="tela-topo">
-      <div>FPB - Votação Presidencial</div>
-      <div class="titulo">ELEIÇÕES</div>
+    <div class="tela">
+        <div class="tela-topo">
+            <div>FPB - Votação Presidencial</div>
+            <div class="titulo">ELEIÇÕES</div>
+        </div>
+        <div class="cargo">PROFESSOR</div>
+        <div>Digite o número do seu candidato:</div>
+        <div class="numeros">
+            <div class="numero" id="n1"></div>
+            <div class="numero" id="n2"></div>
+        </div>
+        <div class="dados-candidato">
+            <div class="dados-texto" id="info-candidato">
+                SEU VOTO PARA
+                <br><br>
+                <span id="nome-candidato" style="font-size:18px; font-weight:bold;"></span><br>
+                <span id="vice-candidato" style="font-size:14px;"></span>
+            </div>
+            <div class="foto-candidato" id="foto-candidato">FOTO</div>
+        </div>
+        <div class="status-voto" id="status-voto"></div>
+        <div class="rodape-mensagens">
+            <div>Aperte a tecla:</div>
+            <div>BRANCO para VOTAR EM BRANCO</div>
+            <div>LARANJA para CORRIGIR este voto</div>
+            <div>VERDE para CONFIRMAR este voto</div>
+        </div>
     </div>
-    <div class="cargo">PROFESSOR</div>
-    <div>Digite o número do seu candidato:</div>
-    <div class="numeros">
-      <div class="numero" id="n1"></div>
-      <div class="numero" id="n2"></div>
-    </div>
-    <div class="dados-candidato">
-      <div class="dados-texto" id="info-candidato">
-        SEU VOTO PARA
-        <br><br>
-        <span id="nome-candidato" style="font-size: 18px; font-weight: bold;"></span><br>
 
-        <span id="partido-candidato" style="font-size: 14px;"></span><br><br>
-
-        <span id="vice-candidato" style="font-size: 12px; font-weight: bold;"></span>
-      </div>
-
-      <div class="foto-candidato" id="foto-candidato">
-        FOTO<br>CANDIDATO
-      </div>
+    <div class="teclado">
+        <div class="teclado-titulo">TECLADO</div>
+        <div class="teclado-numerico">
+            <button class="btn" onclick="digita('1')">1</button>
+            <button class="btn" onclick="digita('2')">2</button>
+            <button class="btn" onclick="digita('3')">3</button>
+            <button class="btn" onclick="digita('4')">4</button>
+            <button class="btn" onclick="digita('5')">5</button>
+            <button class="btn" onclick="digita('6')">6</button>
+            <button class="btn" onclick="digita('7')">7</button>
+            <button class="btn" onclick="digita('8')">8</button>
+            <button class="btn" onclick="digita('9')">9</button>
+            <button class="btn zero" onclick="digita('0')">0</button>
+        </div>
+        <div class="acoes">
+            <button class="btn branco" onclick="votoBranco()">BRANCO</button>
+            <button class="btn corrige" onclick="corrige()">CORRIGE</button>
+            <button class="btn confirma" onclick="confirma()">CONFIRMA</button>
+        </div>
     </div>
-    <div class="status-voto" id="status-voto"></div>
-    <div class="rodape-mensagens">
-      <div>Aperte a tecla:</div>
-      <div>BRANCO para VOTAR EM BRANCO</div>
-      <div>LARANJA para CORRIGIR este voto</div>
-      <div>VERDE para CONFIRMAR este voto</div>
-    </div>
-  </div>
-
-  <div class="teclado">
-    <div class="teclado-titulo">TECLADO</div>
-    <div class="teclado-numerico">
-      <button class="btn" onclick="digita('1')">1</button>
-      <button class="btn" onclick="digita('2')">2</button>
-      <button class="btn" onclick="digita('3')">3</button>
-      <button class="btn" onclick="digita('4')">4</button>
-      <button class="btn" onclick="digita('5')">5</button>
-      <button class="btn" onclick="digita('6')">6</button>
-      <button class="btn" onclick="digita('7')">7</button>
-      <button class="btn" onclick="digita('8')">8</button>
-      <button class="btn" onclick="digita('9')">9</button>
-      <button class="btn zero" onclick="digita('0')">0</button>
-    </div>
-    <div class="acoes">
-      <button class="btn branco" onclick="votoBranco()">BRANCO</button>
-      <button class="btn corrige" onclick="corrige()">CORRIGE</button>
-      <button class="btn confirma" onclick="confirma()">CONFIRMA</button>
-    </div>
-  </div>
 </div>
 
 <button class="apurar-btn" onclick="abrirLoginApuracao()">APURAÇÃO</button>
 
 <div id="login-apuracao">
-  <div style="margin-bottom:10px;">
-    <h3>Área do Fiscal</h3>
-  </div>
-  <div style="margin-bottom:10px;">
-    <label>Senha Admin: <input type="password" id="senha-apuracao" style="width: 100%; padding: 5px; margin-top: 5px;"></label>
-  </div>
-  <div style="display: flex; gap: 10px; justify-content: flex-end;">
-    <button onclick="fecharLoginApuracao()" style="padding: 5px 10px; cursor: pointer;">Cancelar</button>
-    <button onclick="validaLoginApuracao()" style="padding: 5px 15px; cursor: pointer; background: #27ae60; color: white; border: none;">Entrar</button>
-  </div>
-  <div id="msg-apuracao" style="color:#ff6b6b; margin-top:10px; font-size: 14px;"></div>
+    <div style="margin-bottom:10px;"><h3>Área do Fiscal</h3></div>
+    <div style="margin-bottom:10px;">
+        <label>Senha Admin: <input type="password" id="senha-apuracao" style="width: 100%; padding: 5px; margin-top: 5px;"></label>
+    </div>
+    <div style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button onclick="fecharLoginApuracao()" style="padding: 5px 10px; cursor: pointer;">Cancelar</button>
+        <button onclick="validaLoginApuracao()" style="padding: 5px 15px; cursor: pointer; background: #27ae60; color: white; border: none;">Entrar</button>
+    </div>
+    <div id="msg-apuracao" style="color:#ff6b6b; margin-top:10px; font-size: 14px;"></div>
 </div>
 
 <script>
-  // ======================================================
-  // 1. FORÇAR FUNÇÕES GLOBAIS (RESOLVE O ERRO REFERENCE ERROR)
-  // ======================================================
+    // --- 1. VARIÁVEIS DE ESTADO ---
+    // (Definidas aqui, elas ficam disponíveis para as funções abaixo)
+    let candidatos = {};
+    let numeroDigitado = "";
+    const maxDigitos = 2;
+    let urnaLiberada = false;
 
-  // Variáveis de Controle
-  window.candidatos = {};
-  window.numeroDigitado = "";
-  window.maxDigitos = 2;
-  window.urnaLiberada = false;
+    // --- 2. FUNÇÕES DO SISTEMA ---
 
-  // --- FUNÇÕES DE AÇÃO DA URNA ---
-
-  // Anexamos diretamente ao 'window' para o HTML encontrar sem erro
-  window.digita = function(n) {
-      if (!window.urnaLiberada) return;
-      if (window.numeroDigitado.length < window.maxDigitos) {
-          window.numeroDigitado += n;
-          window.atualizaTela();
-      }
-  };
-
-  window.corrige = function() {
-      if (!window.urnaLiberada) return;
-      window.numeroDigitado = "";
-      const elStatus = document.getElementById("status-voto");
-      elStatus.textContent = "AGUARDANDO VOTO...";
-      elStatus.style.color = "#2c3e50";
-      document.getElementById("foto-candidato").textContent = "FOTO";
-      window.atualizaTela();
-  };
-
-  window.votoBranco = function() {
-      if (!window.urnaLiberada) return;
-      window.numeroDigitado = "";
-      document.getElementById("n1").textContent = "";
-      document.getElementById("n2").textContent = "";
-      document.getElementById("nome-candidato").textContent = "";
-      document.getElementById("partido-candidato").textContent = "";
-      document.getElementById("foto-candidato").textContent = "VOTO EM BRANCO";
-
-      const elStatus = document.getElementById("status-voto");
-      elStatus.textContent = "VOTO EM BRANCO";
-      elStatus.style.color = "black";
-  };
-
-  function atualizaTela() {
+    // Função auxiliar para atualizar o visual
+    function atualizaTela() {
         let n1 = document.getElementById("n1");
         let n2 = document.getElementById("n2");
         if(!n1 || !n2) return;
@@ -262,7 +141,6 @@
         n2.textContent = numeroDigitado[1] || "";
 
         let nome = document.getElementById("nome-candidato");
-        let partido = document.getElementById("partido-candidato"); // Vamos limpar esse campo
         let vice = document.getElementById("vice-candidato");
         let foto = document.getElementById("foto-candidato");
         let status = document.getElementById("status-voto");
@@ -270,216 +148,221 @@
         if (numeroDigitado.length === maxDigitos) {
             let cand = candidatos[numeroDigitado];
             if (cand) {
-                nome.textContent = "PROF: " + cand.nome;
-                partido.textContent = ""; // REMOVIDO PARTIDO
+                nome.textContent = "PRESIDENTE: " + cand.nome;
                 vice.textContent = "VICE: " + cand.legenda;
-                foto.innerHTML = "FOTO<br>" + cand.nome.split(' ')[0];
-                foto.style.fontSize = "10px";
+                if(cand.foto) {
+                    foto.innerHTML = `<img src="${cand.foto}" alt="Foto">`;
+                } else {
+                    foto.innerHTML = "SEM<br>FOTO";
+                }
                 status.textContent = "";
             } else {
-                // Lógica de VOTO NULO visual (para o eleitor saber)
                 nome.textContent = "";
-                partido.textContent = "";
                 vice.textContent = "";
-                foto.textContent = "VOTO NULO";
+                foto.innerHTML = "VOTO<br>NULO";
                 foto.style.fontSize = "12px";
                 status.textContent = "VOTO NULO";
             }
         } else {
             nome.textContent = "";
-            partido.textContent = "";
             vice.textContent = "";
-            foto.textContent = "FOTO";
+            foto.innerHTML = "FOTO";
             foto.style.fontSize = "12px";
             status.textContent = "";
         }
     }
 
-  window.confirma = async function() {
-      if (!window.urnaLiberada) return;
+    // --- Funções Globais (Anexadas ao window para o HTML onclick ver) ---
+    // Removemos 'window.' das variáveis para usar as variáveis locais 'let' acima
 
-      const matricula = document.getElementById("input-matricula").value;
-      const elStatus = document.getElementById("status-voto");
-      let numeroParaEnvio = null;
+    window.digita = function(n) {
+        if (!urnaLiberada) return; // Lê a variável 'let urnaLiberada'
+        if (numeroDigitado.length < maxDigitos) {
+            numeroDigitado += n;
+            atualizaTela();
+        }
+    };
 
-      if (elStatus.textContent === "VOTO EM BRANCO") {
-          numeroParaEnvio = null;
-      } else if (window.numeroDigitado.length === window.maxDigitos) {
-          numeroParaEnvio = parseInt(window.numeroDigitado);
-      } else {
-          return; // Incompleto
-      }
+    window.corrige = function() {
+        if (!urnaLiberada) return;
+        numeroDigitado = "";
+        document.getElementById("status-voto").textContent = "AGUARDANDO VOTO...";
+        document.getElementById("foto-candidato").innerHTML = "FOTO";
+        atualizaTela();
+    };
 
-      try {
-          const response = await fetch('/api/votar', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ matricula: matricula, numero: numeroParaEnvio })
-          });
+    window.votoBranco = function() {
+        if (!urnaLiberada) return;
+        numeroDigitado = "";
+        document.getElementById("n1").textContent = "";
+        document.getElementById("n2").textContent = "";
+        document.getElementById("nome-candidato").textContent = "";
+        document.getElementById("vice-candidato").textContent = "";
+        document.getElementById("foto-candidato").textContent = "VOTO EM BRANCO";
+        document.getElementById("status-voto").textContent = "VOTO EM BRANCO";
+    };
 
-          if (response.ok) {
-              window.finalizaVoto();
-          } else {
-              const erro = await response.text();
-              alert("Erro ao registrar: " + erro);
-          }
-      } catch (e) {
-          alert("Erro de conexão ao votar.");
-      }
-  };
+    window.confirma = async function() {
+        if (!urnaLiberada) return;
 
-  window.finalizaVoto = function() {
-      const som = document.getElementById("som-confirm");
-      const elStatus = document.getElementById("status-voto");
+        const matricula = document.getElementById("input-matricula").value;
+        const statusTexto = document.getElementById("status-voto").textContent;
+        let numeroParaEnvio = null;
 
-      try { som.currentTime = 0; som.play(); } catch (e) {}
+        if (statusTexto === "VOTO EM BRANCO") {
+            numeroParaEnvio = null;
+        } else if (numeroDigitado.length === maxDigitos) {
+            numeroParaEnvio = parseInt(numeroDigitado);
+        } else {
+            return;
+        }
 
-      elStatus.textContent = "FIM";
-      elStatus.style.fontSize = "40px";
-      elStatus.style.color = "black";
-      elStatus.classList.add("pisca");
+        try {
+            const response = await fetch('/api/votar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ matricula: matricula, numero: numeroParaEnvio })
+            });
 
-      setTimeout(() => {
-          elStatus.classList.remove("pisca");
-          elStatus.style.fontSize = "26px";
+            if (response.ok) {
+                window.tocarSomEFinalizar();
+            } else {
+                const erro = await response.text();
+                alert("Erro: " + erro);
+            }
+        } catch (e) {
+            alert("Erro de conexão.");
+        }
+    };
 
-          // Reinicia
-          document.getElementById("input-matricula").value = "";
-          document.getElementById("input-matricula").disabled = false;
+    window.tocarSomEFinalizar = function() {
+        try {
+            let som = document.getElementById("som-confirm");
+            som.currentTime = 0;
+            som.play();
+        } catch (e) {}
 
-          const btn = document.getElementById("btn-liberar");
-          btn.textContent = "LIBERAR URNA";
-          btn.disabled = false;
-          btn.style.background = "#27ae60";
-          btn.style.cursor = "pointer";
+        const status = document.getElementById("status-voto");
+        status.textContent = "FIM";
+        status.classList.add("pisca");
 
-          window.corrige();
-          window.alternarTeclado(false);
-          elStatus.textContent = "";
-          document.getElementById("input-matricula").focus();
-      }, 3000);
-  };
+        setTimeout(() => {
+            status.classList.remove("pisca");
 
-  // --- FUNÇÕES DE SEGURANÇA E ADMIN ---
+            // RESET
+            document.getElementById("input-matricula").value = "";
+            document.getElementById("input-matricula").disabled = false;
 
-  window.alternarTeclado = function(ativo) {
-      // Pega apenas botões da div teclado para não travar o admin
-      const botoesUrna = document.querySelectorAll('.teclado button');
-      botoesUrna.forEach(btn => {
-          btn.disabled = !ativo;
-          btn.style.opacity = ativo ? "1" : "0.5";
-          btn.style.cursor = ativo ? "pointer" : "not-allowed";
-      });
-      window.urnaLiberada = ativo;
-  };
+            const btn = document.getElementById("btn-liberar");
+            btn.textContent = "LIBERAR URNA";
+            btn.disabled = false;
+            btn.style.background = "#27ae60";
+            btn.style.cursor = "pointer";
 
-  window.liberarUrna = async function() {
-      const matricula = document.getElementById("input-matricula").value.trim();
-      const btnLiberar = document.getElementById("btn-liberar");
-      const inputMatricula = document.getElementById("input-matricula");
+            window.corrige();
+            window.alternarTeclado(false);
+            document.getElementById("status-voto").textContent = "";
+            document.getElementById("input-matricula").focus();
+        }, 3000);
+    };
 
-      if (!matricula) {
-          alert("⚠️ Digite a matrícula!");
-          inputMatricula.focus();
-          return;
-      }
+    // --- 3. FUNÇÕES DE TRAVA E ADMIN ---
 
-      btnLiberar.textContent = "Verificando...";
-      btnLiberar.disabled = true;
+    window.alternarTeclado = function(ativo) {
+        const botoes = document.querySelectorAll('.teclado button');
+        botoes.forEach(btn => {
+            btn.disabled = !ativo;
+            btn.style.opacity = ativo ? "1" : "0.5";
+            btn.style.cursor = ativo ? "pointer" : "not-allowed";
+        });
+        urnaLiberada = ativo;
+    };
 
-      try {
-          const response = await fetch(`/api/verificar/${matricula}`);
-          if (response.ok) {
-              window.alternarTeclado(true);
-              const elStatus = document.getElementById("status-voto");
-              elStatus.textContent = "AGUARDANDO VOTO...";
-              elStatus.style.color = "#2c3e50";
+    window.liberarUrna = async function() {
+        const matricula = document.getElementById("input-matricula").value.trim();
+        const btnLiberar = document.getElementById("btn-liberar");
+        const inputMatricula = document.getElementById("input-matricula");
 
-              inputMatricula.disabled = true;
-              btnLiberar.textContent = "LIBERADO ✅";
-              btnLiberar.style.background = "#7f8c8d";
-              btnLiberar.style.cursor = "default";
-          } else {
-              const msg = await response.text();
-              alert("⛔ " + msg);
-              btnLiberar.textContent = "LIBERAR URNA";
-              btnLiberar.disabled = false;
-              inputMatricula.value = "";
-              inputMatricula.focus();
-          }
-      } catch (e) {
-          alert("Erro de conexão.");
-          btnLiberar.textContent = "LIBERAR URNA";
-          btnLiberar.disabled = false;
-      }
-  };
+        // VALIDAÇÃO FRONTEND
+        if (!matricula || matricula.length < 10 || isNaN(matricula)) {
+            alert("⚠️ A matrícula deve ter no mínimo 10 NÚMEROS!");
+            inputMatricula.focus();
+            return;
+        }
 
-  // --- FUNÇÕES DE LOGIN (CORRIGIDO ERRO 'abrirLoginApuracao not defined') ---
+        btnLiberar.textContent = "Verificando...";
+        btnLiberar.disabled = true;
 
-  window.abrirLoginApuracao = function() {
-      const modal = document.getElementById("login-apuracao");
-      if(modal) {
-          modal.style.display = "block";
-          document.getElementById("msg-apuracao").textContent = "";
-          document.getElementById("senha-apuracao").value = "";
-          document.getElementById("senha-apuracao").focus();
-      } else {
-          console.error("Modal de apuração não encontrado!");
-      }
-  };
+        try {
+            const res = await fetch(`/api/verificar/${matricula}`);
 
-  window.fecharLoginApuracao = function() {
-      document.getElementById("login-apuracao").style.display = "none";
-  };
+            if (res.ok) {
+                window.alternarTeclado(true);
+                document.getElementById("status-voto").textContent = "AGUARDANDO VOTO...";
+                inputMatricula.disabled = true;
+                btnLiberar.textContent = "LIBERADO ✅";
+                btnLiberar.style.background = "#7f8c8d";
+                btnLiberar.style.cursor = "default";
+            } else {
+                const erroMsg = await res.text();
+                alert("⛔ " + erroMsg);
+                btnLiberar.textContent = "LIBERAR URNA";
+                btnLiberar.disabled = false;
+                inputMatricula.value = "";
+                inputMatricula.focus();
+            }
+        } catch (e) {
+            alert("Erro de conexão com o servidor.");
+            btnLiberar.textContent = "LIBERAR URNA";
+            btnLiberar.disabled = false;
+        }
+    };
 
-  async function validaLoginApuracao() {
+    // --- FUNÇÕES ADMIN ---
+    window.abrirLoginApuracao = function() {
+        document.getElementById("login-apuracao").style.display = "block";
+    };
+    window.fecharLoginApuracao = function() {
+        document.getElementById("login-apuracao").style.display = "none";
+    };
+    window.validaLoginApuracao = async function() {
         const senha = document.getElementById("senha-apuracao").value;
         try {
             const res = await fetch(`/api/apuracao?senha=${encodeURIComponent(senha)}`);
             if (res.ok) {
                 const json = await res.json();
-                let txt = "📊 RELATÓRIO OFICIAL DE APURAÇÃO:\n\n";
-
-                // O Java já manda a chave pronta (Ex: "VOTOS NULOS", "10 - JOÃO")
-                for (const [chave, votos] of Object.entries(json)) {
-                     txt += `🔹 ${chave}: ${votos} votos\n`;
+                let txt = "RESULTADO:\n";
+                for (const [k, v] of Object.entries(json)) {
+                     txt += `${k}: ${v} votos\n`;
                 }
-
                 alert(txt);
-                fecharLoginApuracao();
+                window.fecharLoginApuracao();
             } else {
                 alert("Senha inválida");
             }
         } catch (e) { alert("Erro apuração"); }
-    }
+    };
 
-  // ======================================================
-  // 2. INICIALIZAÇÃO DO SISTEMA
-  // ======================================================
-  window.onload = async function() {
-      console.log("Sistema Iniciado - Funções Globais Carregadas");
+    // --- 4. CARGA INICIAL ---
+    window.onload = async function() {
+        console.log("Sistema V2.3 Iniciado");
+        window.alternarTeclado(false);
 
-      // Bloqueia teclado inicialmente
-      window.alternarTeclado(false);
-
-      // Carrega candidatos do Backend
-      try {
-          const resposta = await fetch('/api/candidatos');
-          if (resposta.ok) {
-              const lista = await resposta.json();
-              lista.forEach(c => {
-                  window.candidatos[c.numero.toString()] = {
-                      nome: c.nomeProfessor,
-                      partido: c.partido,
-                      legenda: c.nomeVice
-                  };
-              });
-              console.log("Candidatos carregados:", window.candidatos);
-          }
-      } catch (erro) {
-          console.error("Erro ao buscar candidatos:", erro);
-      }
-  };
+        try {
+            const res = await fetch('/api/candidatos');
+            if (res.ok) {
+                const lista = await res.json();
+                lista.forEach(c => {
+                    candidatos[c.numero.toString()] = {
+                        nome: c.nomeProfessor,
+                        legenda: c.nomeVice,
+                        foto: c.fotoUrl
+                    };
+                });
+                console.log("Candidatos carregados:", candidates);
+            }
+        } catch (e) { console.error(e); }
+    };
 </script>
 </body>
 </html>
